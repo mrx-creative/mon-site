@@ -1,0 +1,103 @@
+/* ===== Variables ===== */
+:root {
+    --couleur-principale: #1f3a5f;
+    --couleur-accent: #e8a33d;
+    --couleur-texte: #222222;
+    --couleur-fond: #ffffff;
+    --couleur-fond-clair: #f4f6f8;
+    --police: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ===== Réglages de base ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--police);
+    color: var(--couleur-texte);
+    background-color: var(--couleur-fond);
+    line-height: 1.6;
+}
+
+h1 {
+    color: red;
+}
+
+.exemple {
+    padding: 1rem;      /* 1rem sur les 4 côtés */
+    margin: 2rem 0;     /* 2rem en haut et en bas, 0 à gauche et à droite */
+    border: 2px solid black;
+}
+
+/* ===== En-tête ===== */
+.entete {
+    background-color: var(--couleur-principale);
+    padding: 1rem 2rem;
+}
+
+.logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--couleur-accent);
+}
+
+/* ===== Accueil ===== */
+.hero {
+    background-color: var(--couleur-fond-clair);
+    text-align: center;
+    padding: 4rem 1.5rem;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--couleur-principale);
+    margin-bottom: 1rem;
+}
+
+.bouton {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--couleur-accent);
+    color: var(--couleur-principale);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+/* ===== Sections ===== */
+.section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+.section h2 {
+    color: var(--couleur-principale);
+    margin-bottom: 1rem;
+}
+
+/* ===== Pied de page ===== */
+.pied {
+    background-color: var(--couleur-principale);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+}
