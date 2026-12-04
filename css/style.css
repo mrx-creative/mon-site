@@ -1,14 +1,30 @@
-/* ===== Variables ===== */
+/* ===== 1. Variables ===== */
 :root {
-    --couleur-principale: #1f3a5f;
+    --couleur-principale: #061427;
     --couleur-accent: #e8a33d;
+    --couleur-accent-survol: #f0b85a;
     --couleur-texte: #222222;
     --couleur-fond: #ffffff;
     --couleur-fond-clair: #f4f6f8;
+    --bleu-ciel-rgb: 135, 206, 235;
     --police: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --couleur-titre: #061427;
+    --couleur-hero-texte: #061427;
+    --voile-rgb: var(--bleu-ciel-rgb);
+    color-scheme: light;
+}
+:root[data-theme="dark"] {
+    --couleur-texte: #e6ebf2;
+    --couleur-fond: #0b1220;
+    --couleur-fond-clair: #111b2e;
+    --couleur-titre: #ffffff;
+    --couleur-hero-texte: #ffffff;
+    --voile-rgb: 6, 20, 39;
+    color-scheme: dark;
 }
 
-/* ===== Réglages de base ===== */
+
+/* ===== 2. Base ===== */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -20,33 +36,65 @@ body {
     color: var(--couleur-texte);
     background-color: var(--couleur-fond);
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-h1 {
-    color: red;
+img {
+    max-width: 100%;
+    display: block;
 }
 
-.exemple {
-    padding: 1rem;      /* 1rem sur les 4 côtés */
-    margin: 2rem 0;     /* 2rem en haut et en bas, 0 à gauche et à droite */
-    border: 2px solid black;
+/* Contour visible quand on navigue au clavier (accessibilité) */
+a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
 }
 
-/* ===== En-tête ===== */
+/* Défilement doux, sauf pour les personnes qui ont désactivé les animations */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+
+/* ===== 3. En-tête ===== */
 .entete {
-    background-color: var(--couleur-principale);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
     padding: 1rem 2rem;
+    background-color: var(--couleur-principale);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    text-decoration: none;
 }
 
 .logo {
-    color: white;
-    font-size: 1.5rem;
+    width: 60px;
+    height: auto;
+}
+
+.title span {
+    font-size: 2rem;
     font-weight: bold;
-    text-decoration: none;
+    text-transform: lowercase;
 }
 
 nav ul {
     list-style: none;
+}
+
+.menu {
+    display: flex;
+    gap: 1.25rem;
 }
 
 nav a {
@@ -58,31 +106,95 @@ nav a:hover {
     color: var(--couleur-accent);
 }
 
-/* ===== Accueil ===== */
+
+/* ===== 4. Accueil (hero) ===== */
 .hero {
-    background-color: var(--couleur-fond-clair);
-    text-align: center;
-    padding: 4rem 1.5rem;
+    --hero-padding-y: 6rem; 
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 70vh;
+    padding: var(--hero-padding-y) 5%;
+    background-color: var(--couleur-fond-clair);   
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;    /* avant : flex-end */
+}
+
+/* Couche 1 : l'image, floutée */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -2rem;
+    background: url("../images/fond.png") center / cover no-repeat;
+    filter: blur(6px);
+    z-index: -2;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(var(--bleu-ciel-rgb), 0.95) 0%,
+        rgba(var(--bleu-ciel-rgb), 0.80) 45%,
+        rgba(var(--bleu-ciel-rgb), 0) 100%
+    );
+    z-index: -1;
+}
+
+/* Colonne de texte : titre en haut, bloc texte + bouton en bas */
+.hero-contenu {
+    width: 100%;
+    max-width: 540px;
+    min-height: calc(70vh - 2 * var(--hero-padding-y));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .hero h1 {
-    font-size: 2.5rem;
-    color: var(--couleur-principale);
-    margin-bottom: 1rem;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    line-height: 1.1;
+    color: var(--couleur-hero-texte); 
+
 }
 
+.hero-bas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;    
+    text-align: left;            
+}
+
+.hero-bas p {
+    font-size: 1.15rem;
+    line-height: 1.1;
+    color: var(--couleur-hero-texte);    
+}
+
+
+/* ===== 5. Bouton ===== */
 .bouton {
     display: inline-block;
+    align-self: center;       
     margin-top: 1.5rem;
     padding: 0.75rem 1.5rem;
     background-color: var(--couleur-accent);
     color: var(--couleur-principale);
     font-weight: bold;
+    line-height: 1.2;
     text-decoration: none;
     border-radius: 6px;
+    transition: background-color 0.2s ease;
 }
 
-/* ===== Sections ===== */
+.bouton:hover {
+    background-color: var(--couleur-accent-survol);
+}
+
+
+/* ===== 6. Sections ===== */
 .section {
     max-width: 800px;
     margin: 0 auto;
@@ -90,14 +202,134 @@ nav a:hover {
 }
 
 .section h2 {
-    color: var(--couleur-principale);
+    color: var(--couleur-titre);
     margin-bottom: 1rem;
 }
 
-/* ===== Pied de page ===== */
+
+/* ===== 7. Pied de page ===== */
 .pied {
+    font-size: 0.875rem;
     background-color: var(--couleur-principale);
     color: white;
     text-align: center;
     padding: 1.5rem;
+}
+/* ===== Bouton de thème (flottant) ===== */
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+
+    border: none;
+    border-radius: 50%;
+    background-color: var(--couleur-accent);
+    color: var(--couleur-principale);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    background-color: var(--couleur-accent-survol);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--couleur-texte);
+    outline-offset: 3px;
+}
+
+/* Une seule icône à la fois : la lune en mode clair, le soleil en mode sombre */
+.theme-toggle .icone-soleil {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icone-lune {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icone-soleil {
+    display: block;
+}
+
+/* ===== Boutons flottants (conteneur) ===== */
+.boutons-flottants {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ===== Bouton WhatsApp ===== */
+.whatsapp-btn {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+
+    border-radius: 50%;
+    background-color: #25d366;      /* vert officiel de WhatsApp */
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp-btn:focus-visible {
+    outline: 3px solid var(--couleur-texte);
+    outline-offset: 3px;
+}
+
+/* Pulsation discrète pour attirer l'œil : 3 fois seulement, puis elle s'arrête */
+@media (prefers-reduced-motion: no-preference) {
+    .whatsapp-btn {
+        animation: pulsation 1.6s ease-out 1.5s 3;
+    }
+}
+
+@keyframes pulsation {
+    0% {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(37, 211, 102, 0.6);
+    }
+    70%, 100% {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 16px rgba(37, 211, 102, 0);
+    }
+}
+
+
+
+/* ===== 8. Adaptation mobile (toujours en dernier) ===== */
+@media (max-width: 700px) {
+    .entete {
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .title span {
+        font-size: 1.5rem;
+    }
+
+    .menu {
+        gap: 1rem;
+    }
+
+    .hero {
+        --hero-padding-y: 3rem;
+      
+    }
+
+    /* Sur téléphone, le texte occupe toute la largeur : voile uniforme */
+    .hero::after {
+        background: rgba(var(--bleu-ciel-rgb), 0.85);
+    }
 }
