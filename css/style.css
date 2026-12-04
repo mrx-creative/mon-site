@@ -105,6 +105,9 @@ nav a {
 nav a:hover {
     color: var(--couleur-accent);
 }
+nav a[aria-current="page"] {
+    color: var(--couleur-accent);
+}
 
 
 /* ===== 4. Accueil (hero) ===== */
@@ -216,6 +219,11 @@ nav a:hover {
 .sous-section h3 {
     color: var(--couleur-titre);
     margin-bottom: 0.75rem;
+}
+
+.section p a {                    /* avant : .section a */
+    color: var(--couleur-titre);
+    font-weight: bold;
 }
 
 /* Bouton « En savoir plus » : un <summary> qui ressemble à ton bouton */
@@ -340,6 +348,116 @@ nav a:hover {
     }
 }
 
+/* ===== Page « À propos » ===== */
+.page-intro {
+    padding: 4rem 5%;
+    background-color: var(--couleur-fond-clair);
+}
+
+.page-intro-contenu {
+    max-width: 800px;
+}
+
+.page-intro h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    color: var(--couleur-titre);
+    margin-bottom: 1rem;
+}
+
+.page-intro p {
+    font-size: 1.15rem;
+}
+
+/* Valeurs : grille de cartes */
+.valeurs {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.valeurs li {
+    padding: 1.25rem;
+    background-color: var(--couleur-fond-clair);
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    border-top: 4px solid var(--couleur-accent);
+    border-radius: 8px;
+}
+
+.valeurs h3 {
+    color: var(--couleur-titre);
+    margin-bottom: 0.5rem;
+}
+
+/* Équipe : portrait à côté du texte */
+.equipe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.portrait {
+    flex: 0 0 auto;
+    text-align: center;
+}
+
+.portrait img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--couleur-accent);
+    margin: 0 auto;
+}
+
+.portrait figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.equipe-texte {
+    flex: 1 1 260px;
+    font-size: 1.1rem;
+}
+
+/* Boutons d'action */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.actions .bouton {
+    margin-top: 0;
+}
+
+.bouton-contour {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--couleur-titre);
+    border-radius: 6px;
+    color: var(--couleur-titre);
+    font-weight: bold;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bouton-contour:hover {
+    background-color: var(--couleur-titre);
+    color: var(--couleur-fond);
+}
+
+.bouton-contour:focus-visible {
+    outline: 3px solid var(--couleur-texte);
+    outline-offset: 3px;
+}
 
 
 /* ===== 8. Adaptation mobile (toujours en dernier) ===== */
