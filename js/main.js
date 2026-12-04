@@ -5,8 +5,10 @@ const boutonTheme = document.getElementById("theme-toggle");
 function appliquerTheme(theme) {
     racine.setAttribute("data-theme", theme);
 
-    const libelle = theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre";
-    boutonTheme.setAttribute("aria-label", libelle);
+    if (boutonTheme) {
+        const libelle = theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre";
+        boutonTheme.setAttribute("aria-label", libelle);
+    }
 }
 
 function sauvegarderTheme(theme) {
@@ -17,13 +19,110 @@ function sauvegarderTheme(theme) {
     }
 }
 
-boutonTheme.addEventListener("click", () => {
-    const themeActuel = racine.getAttribute("data-theme");
-    const nouveauTheme = themeActuel === "dark" ? "light" : "dark";
+if (boutonTheme) {
+    boutonTheme.addEventListener("click", () => {
+        const themeActuel = racine.getAttribute("data-theme");
+        const nouveauTheme = themeActuel === "dark" ? "light" : "dark";
 
-    appliquerTheme(nouveauTheme);
-    sauvegarderTheme(nouveauTheme);
-});
+        appliquerTheme(nouveauTheme);
+        sauvegarderTheme(nouveauTheme);
+    });
+} else {
+    console.warn("Bouton de thème introuvable : vérifie l'id theme-toggle dans le HTML.");
+}
 
 // Au chargement : met à jour l'étiquette du bouton selon le thème déjà appliqué
 appliquerTheme(racine.getAttribute("data-theme") || "light");
+
+
+// ===== En-tête flottant : sa hauteur est mesurée automatiquement =====
+const entete = document.querySelector(".entete");
+
+function majHauteurEntete() {
+    if (entete) {
+        racine.style.setProperty("--hauteur-entete", entete.offsetHeight + "px");
+    }
+}
+
+majHauteurEntete();
+window.addEventListener("load", majHauteurEntete);
+window.addEventListener("resize", majHauteurEntete);
+
+
+// ===== Menu : indiquer la section en cours de lecture (page d'accueil) =====
+const liensSections = document.querySelectorAll("nav a[data-section]");
+const sectionsSuivies = [];
+
+liensSections.forEach((lien) => {
+    const section = document.getElementById(lien.dataset.section);
+    if (section) {
+        sectionsSuivies.push(section);
+    }
+});
+
+let defilementParClic = false;
+let minuteurDefilement;
+
+function marquerSectionActive(idSection) {
+    liensSections.forEach((lien) => {
+        if (lien.dataset.section === idSection) {
+            lien.setAttribute("aria-current", "location");
+        } else {
+            lien.removeAttribute("aria-current");
+        }
+    });
+}
+
+function majSectionActive() {
+    // Pendant un défilement déclenché par un clic sur le menu, on attend sa fin
+    if (defilementParClic) {
+        clearTimeout(minuteurDefilement);
+        minuteurDefilement = setTimeout(() => {
+            defilementParClic = false;
+        }, 150);
+        return;
+    }
+
+    const repere = window.innerHeight * 0.35;
+    let actuelle = sectionsSuivies[0];
+
+    // La section en cours est la dernière dont le haut a dépassé le repère
+    sectionsSuivies.forEach((section) => {
+        if (section.getBoundingClientRect().top <= repere) {
+            actuelle = section;
+        }
+    });
+
+    // Tout en bas de la page : on active la dernière section
+    const finDePage = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (finDePage) {
+        actuelle = sectionsSuivies[sectionsSuivies.length - 1];
+    }
+
+    marquerSectionActive(actuelle.id);
+}
+
+// Ne s'active que sur les pages qui contiennent ces sections (l'accueil)
+if (sectionsSuivies.length > 0) {
+    // Clic sur un lien du menu qui mène à une section de cette page : on l'active
+    // tout de suite, même si la page est trop courte pour défiler jusqu'à elle
+    liensSections.forEach((lien) => {
+        lien.addEventListener("click", () => {
+            const href = lien.getAttribute("href");
+            if (!href.startsWith("#")) {
+                return;
+            }
+
+            marquerSectionActive(lien.dataset.section);
+            defilementParClic = true;
+            clearTimeout(minuteurDefilement);
+            minuteurDefilement = setTimeout(() => {
+                defilementParClic = false;
+            }, 1200);
+        });
+    });
+
+    window.addEventListener("scroll", majSectionActive, { passive: true });
+    window.addEventListener("resize", majSectionActive);
+    majSectionActive();
+}

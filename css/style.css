@@ -1,3 +1,12 @@
+/* ==========================================================================
+   MRX CRÉATIVE : feuille de style principale
+   1. Variables          2. Base               3. En-tête
+   4. Accueil (hero)     5. Boutons            6. Sections
+   7. Pied de page       8. Boutons flottants  9. Page « À propos »
+   10. Adaptation mobile (toujours en dernier)
+   ========================================================================== */
+
+
 /* ===== 1. Variables ===== */
 :root {
     --couleur-principale: #061427;
@@ -6,13 +15,15 @@
     --couleur-texte: #222222;
     --couleur-fond: #ffffff;
     --couleur-fond-clair: #f4f6f8;
-    --bleu-ciel-rgb: 135, 206, 235;
-    --police: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --couleur-titre: #061427;
     --couleur-hero-texte: #061427;
+    --bleu-ciel-rgb: 135, 206, 235;
     --voile-rgb: var(--bleu-ciel-rgb);
+    --police: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color-scheme: light;
 }
+
+/* Palette sombre : doit rester juste après :root */
 :root[data-theme="dark"] {
     --couleur-texte: #e6ebf2;
     --couleur-fond: #0b1220;
@@ -29,6 +40,19 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+/* Évite qu'un titre se cache sous l'en-tête fixe après un clic sur le menu.
+   --hauteur-entete est mesurée et renseignée par main.js */
+html {
+    scroll-padding-top: calc(var(--hauteur-entete, 6rem) + 0.5rem);
+}
+
+/* Défilement doux, sauf pour les personnes qui ont désactivé les animations */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
@@ -50,16 +74,13 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-/* Défilement doux, sauf pour les personnes qui ont désactivé les animations */
-@media (prefers-reduced-motion: no-preference) {
-    html {
-        scroll-behavior: smooth;
-    }
-}
 
-
-/* ===== 3. En-tête ===== */
+/* ===== 3. En-tête (flottant) ===== */
 .entete {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -67,6 +88,7 @@ a:focus-visible {
     gap: 1rem;
     padding: 1rem 2rem;
     background-color: var(--couleur-principale);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 .title {
@@ -100,28 +122,36 @@ nav ul {
 nav a {
     color: white;
     text-decoration: none;
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-nav a:hover {
+/* Survol, page en cours (aria-current="page") ou section en cours (aria-current="location") */
+nav a:hover,
+nav a[aria-current] {
     color: var(--couleur-accent);
 }
-nav a[aria-current="page"] {
-    color: var(--couleur-accent);
+
+nav a[aria-current] {
+    border-bottom-color: var(--couleur-accent);
 }
 
 
 /* ===== 4. Accueil (hero) ===== */
 .hero {
-    --hero-padding-y: 6rem; 
+    --hero-padding-y: 6rem;   /* variable locale, réutilisée dans .hero-contenu */
+
     position: relative;
     isolation: isolate;
     overflow: hidden;
     min-height: 70vh;
     padding: var(--hero-padding-y) 5%;
-    background-color: var(--couleur-fond-clair);   
+    background-color: var(--couleur-fond-clair);   /* couleur de secours */
+
     display: flex;
     align-items: stretch;
-    justify-content: flex-start;    /* avant : flex-end */
+    justify-content: flex-start;
 }
 
 /* Couche 1 : l'image, floutée */
@@ -133,15 +163,17 @@ nav a[aria-current="page"] {
     filter: blur(6px);
     z-index: -2;
 }
+
+/* Couche 2 : dégradé dense à gauche (sous le texte), couleur selon le thème */
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         to right,
-        rgba(var(--bleu-ciel-rgb), 0.95) 0%,
-        rgba(var(--bleu-ciel-rgb), 0.80) 45%,
-        rgba(var(--bleu-ciel-rgb), 0) 100%
+        rgba(var(--voile-rgb), 0.95) 0%,
+        rgba(var(--voile-rgb), 0.80) 45%,
+        rgba(var(--voile-rgb), 0) 100%
     );
     z-index: -1;
 }
@@ -151,6 +183,7 @@ nav a[aria-current="page"] {
     width: 100%;
     max-width: 540px;
     min-height: calc(70vh - 2 * var(--hero-padding-y));
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -159,28 +192,27 @@ nav a[aria-current="page"] {
 .hero h1 {
     font-size: clamp(2rem, 6vw, 3.8rem);
     line-height: 1.1;
-    color: var(--couleur-hero-texte); 
-
+    color: var(--couleur-hero-texte);
 }
 
 .hero-bas {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;    
-    text-align: left;            
+    align-items: flex-start;
+    text-align: left;
 }
 
 .hero-bas p {
     font-size: 1.15rem;
-    line-height: 1.1;
-    color: var(--couleur-hero-texte);    
+    line-height: 1.4;
+    color: var(--couleur-hero-texte);
 }
 
 
-/* ===== 5. Bouton ===== */
+/* ===== 5. Boutons ===== */
 .bouton {
     display: inline-block;
-    align-self: center;       
+    align-self: center;
     margin-top: 1.5rem;
     padding: 0.75rem 1.5rem;
     background-color: var(--couleur-accent);
@@ -196,6 +228,28 @@ nav a[aria-current="page"] {
     background-color: var(--couleur-accent-survol);
 }
 
+.bouton-contour {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--couleur-titre);
+    border-radius: 6px;
+    color: var(--couleur-titre);
+    font-weight: bold;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bouton-contour:hover {
+    background-color: var(--couleur-titre);
+    color: var(--couleur-fond);
+}
+
+.bouton-contour:focus-visible {
+    outline: 3px solid var(--couleur-texte);
+    outline-offset: 3px;
+}
+
 
 /* ===== 6. Sections ===== */
 .section {
@@ -209,7 +263,17 @@ nav a[aria-current="page"] {
     margin-bottom: 1rem;
 }
 
-/* ===== Sous-section « Qui sommes-nous ? » ===== */
+.section p + p {
+    margin-top: 0.75rem;
+}
+
+/* Liens dans un paragraphe seulement (les boutons ne sont pas concernés) */
+.section p a {
+    color: var(--couleur-titre);
+    font-weight: bold;
+}
+
+/* Sous-section « Qui sommes-nous ? » */
 .sous-section {
     margin-top: 2rem;
     padding-top: 1.5rem;
@@ -221,12 +285,7 @@ nav a[aria-current="page"] {
     margin-bottom: 0.75rem;
 }
 
-.section p a {                    /* avant : .section a */
-    color: var(--couleur-titre);
-    font-weight: bold;
-}
-
-/* Bouton « En savoir plus » : un <summary> qui ressemble à ton bouton */
+/* Bloc dépliable <details> : à supprimer si tu ne l'utilises plus dans le HTML */
 .plus summary {
     list-style: none;
     cursor: pointer;
@@ -241,7 +300,6 @@ nav a[aria-current="page"] {
     outline-offset: 3px;
 }
 
-/* Le texte qui apparaît au clic */
 .plus-contenu {
     margin-top: 1rem;
     padding-left: 1rem;
@@ -257,7 +315,22 @@ nav a[aria-current="page"] {
     text-align: center;
     padding: 1.5rem;
 }
-/* ===== Bouton de thème (flottant) ===== */
+
+
+/* ===== 8. Boutons flottants (thème + WhatsApp) ===== */
+.boutons-flottants {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Bouton de thème */
 .theme-toggle {
     display: grid;
     place-items: center;
@@ -296,20 +369,7 @@ nav a[aria-current="page"] {
     display: block;
 }
 
-/* ===== Boutons flottants (conteneur) ===== */
-.boutons-flottants {
-    position: fixed;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    z-index: 100;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-/* ===== Bouton WhatsApp ===== */
+/* Bouton WhatsApp */
 .whatsapp-btn {
     display: grid;
     place-items: center;
@@ -332,7 +392,7 @@ nav a[aria-current="page"] {
     outline-offset: 3px;
 }
 
-/* Pulsation discrète pour attirer l'œil : 3 fois seulement, puis elle s'arrête */
+/* Pulsation discrète : 3 fois seulement, puis elle s'arrête */
 @media (prefers-reduced-motion: no-preference) {
     .whatsapp-btn {
         animation: pulsation 1.6s ease-out 1.5s 3;
@@ -348,7 +408,8 @@ nav a[aria-current="page"] {
     }
 }
 
-/* ===== Page « À propos » ===== */
+
+/* ===== 9. Page « À propos » ===== */
 .page-intro {
     padding: 4rem 5%;
     background-color: var(--couleur-fond-clair);
@@ -425,7 +486,7 @@ nav a[aria-current="page"] {
     font-size: 1.1rem;
 }
 
-/* Boutons d'action */
+/* Rangée de boutons d'action */
 .actions {
     display: flex;
     flex-wrap: wrap;
@@ -437,51 +498,37 @@ nav a[aria-current="page"] {
     margin-top: 0;
 }
 
-.bouton-contour {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    border: 2px solid var(--couleur-titre);
-    border-radius: 6px;
-    color: var(--couleur-titre);
-    font-weight: bold;
-    line-height: 1.2;
-    text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
 
-.bouton-contour:hover {
-    background-color: var(--couleur-titre);
-    color: var(--couleur-fond);
-}
-
-.bouton-contour:focus-visible {
-    outline: 3px solid var(--couleur-texte);
-    outline-offset: 3px;
-}
-
-
-/* ===== 8. Adaptation mobile (toujours en dernier) ===== */
+/* ===== 10. Adaptation mobile (toujours en dernier) ===== */
 @media (max-width: 700px) {
+    /* En-tête compact, car il reste affiché en haut de l'écran */
     .entete {
         justify-content: center;
-        padding: 1rem;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .logo {
+        width: 40px;
     }
 
     .title span {
-        font-size: 1.5rem;
+        font-size: 1.25rem;
     }
 
     .menu {
-        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem 1rem;
+        font-size: 0.9rem;
     }
 
     .hero {
         --hero-padding-y: 3rem;
-      
     }
 
     /* Sur téléphone, le texte occupe toute la largeur : voile uniforme */
     .hero::after {
-        background: rgba(var(--bleu-ciel-rgb), 0.85);
+        background: rgba(var(--voile-rgb), 0.85);
     }
 }
