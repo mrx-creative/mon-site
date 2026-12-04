@@ -206,6 +206,40 @@ nav a:hover {
     margin-bottom: 1rem;
 }
 
+/* ===== Sous-section « Qui sommes-nous ? » ===== */
+.sous-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.sous-section h3 {
+    color: var(--couleur-titre);
+    margin-bottom: 0.75rem;
+}
+
+/* Bouton « En savoir plus » : un <summary> qui ressemble à ton bouton */
+.plus summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.plus summary::-webkit-details-marker {
+    display: none;
+}
+
+.plus summary:focus-visible {
+    outline: 3px solid var(--couleur-texte);
+    outline-offset: 3px;
+}
+
+/* Le texte qui apparaît au clic */
+.plus-contenu {
+    margin-top: 1rem;
+    padding-left: 1rem;
+    border-left: 4px solid var(--couleur-accent);
+}
+
 
 /* ===== 7. Pied de page ===== */
 .pied {
