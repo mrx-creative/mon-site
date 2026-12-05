@@ -702,14 +702,123 @@ body:has(dialog[open]) {
     overflow: hidden;
 }
 
+/* ===== Page « Services » ===== */
+.services {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 1.5rem;
+}
+
+.service {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    background-color: var(--couleur-fond-clair);
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    border-top: 4px solid var(--couleur-accent);
+    border-radius: 10px;
+}
+
+.service-numero {
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    color: var(--couleur-titre);
+    opacity: 0.55;
+}
+
+.service h2 {
+    margin-bottom: 0;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    color: var(--couleur-titre);
+}
+
+.service-sous-titre {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--couleur-titre);
+    opacity: 0.75;
+}
+
+.avantages {
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.avantages li {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.avantages li::before {
+    content: "✓";
+    content: "✓" / "";
+    font-weight: bold;
+    color: var(--couleur-titre);
+}
+
+/* Le prix et le bouton restent alignés en bas de chaque carte */
+.tarif {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.tarif-label {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.tarif-prix {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--couleur-titre);
+}
+
+.tarif-unite {
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+.service .bouton {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+}
+
+.services-note {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+@media (max-width: 700px) {
+    .service {
+        padding: 1.25rem;
+    }
+}
+
 
 /* ===== 10. Adaptation mobile (toujours en dernier) ===== */
 @media (max-width: 700px) {
     /* En-tête compact, car il reste affiché en haut de l'écran */
-    .entete {
+        .entete {
         justify-content: center;
         gap: 0.5rem;
-        padding: 0.5rem 1rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem 0.75rem;
+        font-size: 0.85rem;
     }
 
     .logo {
@@ -718,13 +827,6 @@ body:has(dialog[open]) {
 
     .title span {
         font-size: 1.25rem;
-    }
-
-    .menu {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.25rem 1rem;
-        font-size: 0.9rem;
     }
 
     .hero {

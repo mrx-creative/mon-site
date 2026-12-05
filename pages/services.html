@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Développement d'applications, création de sites web, design graphique, installation de systèmes, gestion de données et assistance informatique : découvrez les services de MRX Créative.">
+    <script>
+        (() => {
+            let theme = null;
+            try {
+                theme = localStorage.getItem("theme");
+            } catch (erreur) {}
+
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+    <title>Nos services | MRX Créative</title>
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header class="entete">
+        <a href="../index.html" class="title">
+            <img class="logo" src="../images/logo.png" alt="Logo de MRX Créative">
+            <span>mrx-créative</span>
+        </a>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="../index.html" data-section="accueil">Accueil</a></li>
+                <li><a href="a-propos.html" data-section="apropos">À propos</a></li>
+                <li><a href="services.html" aria-current="page">Services</a></li>
+                <li><a href="realisations.html" data-section="realisations">Nos réalisations</a></li>
+                <li><a href="../index.html#contact" data-section="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Titre et introduction -->
+        <section class="page-intro">
+            <div class="page-intro-contenu">
+                <h1>Nos services</h1>
+                <p>Des solutions informatiques et créatives, simples et efficaces, pour faire avancer vos projets. Choisissez le service qui vous convient et demandez un devis personnalisé en quelques clics.</p>
+            </div>
+        </section>
+
+        <!-- Liste des services -->
+        <section class="section section-large" id="liste-services">
+            <ul class="services">
+
+                <li class="service">
+                    <span class="service-numero" aria-hidden="true">01</span>
+                    <h2>Développement d'applications sur mesure</h2>
+                    <p class="service-description">Créez des applications mobiles et web personnalisées pour votre entreprise avec notre équipe d'experts. Nous développons des solutions innovantes pour répondre à vos besoins spécifiques.</p>
+
+                    <h3 class="service-sous-titre">Avantages</h3>
+                    <ul class="avantages">
+                        <li>Amélioration de l'expérience utilisateur</li>
+                        <li>Augmentation de la productivité</li>
+                        <li>Meilleure visibilité sur les marchés mobiles</li>
+                    </ul>
+
+                    <p class="tarif">
+                        <span class="tarif-label">À partir de</span>
+                        <strong class="tarif-prix">500&nbsp;$</strong>
+                    </p>
+
+                    <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20voudrais%20obtenir%20un%20devis%20personnalis%C3%A9%20pour%20le%20service%20%3A%20D%C3%A9veloppement%20d%27applications%20sur%20mesure." class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Demander un devis personnalisé pour Développement d'applications sur mesure (WhatsApp, s'ouvre dans un nouvel onglet)">Demander un devis personnalisé</a>
+                </li>
+
+                <li class="service">
+                    <span class="service-numero" aria-hidden="true">02</span>
+                    <h2>Création de sites web professionnels</h2>
+                    <p class="service-description">Créez un site web qui reflète votre entreprise et attire vos clients cibles. Nous concevons et développons des sites web personnalisés et optimisés pour les moteurs de recherche.</p>
+
+                    <h3 class="service-sous-titre">Avantages</h3>
+                    <ul class="avantages">
+                        <li>Amélioration de la visibilité en ligne</li>
+                        <li>Augmentation du trafic et des ventes</li>
+                        <li>Meilleure expérience utilisateur</li>
+                    </ul>
+
+                    <p class="tarif">
+                        <span class="tarif-label">À partir de</span>
+                        <strong class="tarif-prix">300&nbsp;$</strong>
+                    </p>
+
+                    <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20voudrais%20obtenir%20un%20devis%20personnalis%C3%A9%20pour%20le%20service%20%3A%20Cr%C3%A9ation%20de%20sites%20web%20professionnels." class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Demander un devis personnalisé pour Création de sites web professionnels (WhatsApp, s'ouvre dans un nouvel onglet)">Demander un devis personnalisé</a>
+                </li>
+
+                <li class="service">
+                    <span class="service-numero" aria-hidden="true">03</span>
+                    <h2>Design graphique et communication visuelle</h2>
+                    <p class="service-description">Créez une identité visuelle forte pour votre entreprise avec nos services de design graphique et de communication visuelle. Nous concevons des logos, des brochures, des cartes de visite et d'autres supports visuels pour vous aider à vous démarquer.</p>
+
+                    <h3 class="service-sous-titre">Avantages</h3>
+                    <ul class="avantages">
+                        <li>Amélioration de l'image de marque</li>
+                        <li>Augmentation de la reconnaissance de votre entreprise</li>
+                        <li>Meilleure communication avec vos clients</li>
+                    </ul>
+
+                    <p class="tarif">
+                        <span class="tarif-label">À partir de</span>
+                        <strong class="tarif-prix">200&nbsp;$</strong>
+                    </p>
+
+                    <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20voudrais%20obtenir%20un%20devis%20personnalis%C3%A9%20pour%20le%20service%20%3A%20Design%20graphique%20et%20communication%20visuelle." class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Demander un devis personnalisé pour Design graphique et communication visuelle (WhatsApp, s'ouvre dans un nouvel onglet)">Demander un devis personnalisé</a>
+                </li>
+
+                <li class="service">
+                    <span class="service-numero" aria-hidden="true">04</span>
+                    <h2>Installation de systèmes informatiques</h2>
+                    <p class="service-description">Nous installons des systèmes informatiques personnalisés pour répondre aux besoins spécifiques de votre entreprise. Nous nous occupons de l'installation, de la configuration et de la mise en service de vos systèmes.</p>
+
+                    <h3 class="service-sous-titre">Avantages</h3>
+                    <ul class="avantages">
+                        <li>Amélioration de la productivité</li>
+                        <li>Augmentation de la sécurité</li>
+                        <li>Meilleure gestion des données</li>
+                    </ul>
+
+                    <p class="tarif">
+                        <span class="tarif-label">À partir de</span>
+                        <strong class="tarif-prix">400&nbsp;$</strong>
+                    </p>
+
+                    <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20voudrais%20obtenir%20un%20devis%20personnalis%C3%A9%20pour%20le%20service%20%3A%20Installation%20de%20syst%C3%A8mes%20informatiques." class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Demander un devis personnalisé pour Installation de systèmes informatiques (WhatsApp, s'ouvre dans un nouvel onglet)">Demander un devis personnalisé</a>
+                </li>
+
+                <li class="service">
+                    <span class="service-numero" aria-hidden="true">05</span>
+                    <h2>Gestion des données</h2>
+                    <p class="service-description">Nous vous aidons à gérer vos données de manière efficace et sécurisée. Nous proposons des solutions de stockage, de sauvegarde et de récupération des données pour protéger vos informations importantes.</p>
+
+                    <h3 class="service-sous-titre">Avantages</h3>
+                    <ul class="avantages">
+                        <li>Amélioration de la sécurité des données</li>
+                        <li>Augmentation de la productivité</li>
+                        <li>Meilleure prise de décision</li>
+                    </ul>
+
+                    <p class="tarif">
+                        <span class="tarif-label">À partir de</span>
+                        <strong class="tarif-prix">150&nbsp;$</strong>
+                    </p>
+
+                    <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20voudrais%20obtenir%20un%20devis%20personnalis%C3%A9%20pour%20le%20service%20%3A%20Gestion%20des%20donn%C3%A9es." class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Demander un devis personnalisé pour Gestion des données (WhatsApp, s'ouvre dans un nouvel onglet)">Demander un devis personnalisé</a>
+                </li>
+
+                <li class="service">
+                    <span class="service-numero" aria-hidden="true">06</span>
+                    <h2>Assistance informatique</h2>
+                    <p class="service-description">Nous proposons des services d'assistance informatique pour résoudre vos problèmes techniques et vous aider à utiliser vos outils informatiques de manière efficace.</p>
+
+                    <h3 class="service-sous-titre">Avantages</h3>
+                    <ul class="avantages">
+                        <li>Résolution rapide des problèmes techniques</li>
+                        <li>Amélioration de la productivité</li>
+                        <li>Meilleure utilisation des outils informatiques</li>
+                    </ul>
+
+                    <p class="tarif">
+                        <span class="tarif-label">À partir de</span>
+                        <strong class="tarif-prix">50&nbsp;$<span class="tarif-unite"> / heure</span></strong>
+                    </p>
+
+                    <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20voudrais%20obtenir%20un%20devis%20personnalis%C3%A9%20pour%20le%20service%20%3A%20Assistance%20informatique." class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Demander un devis personnalisé pour Assistance informatique (WhatsApp, s'ouvre dans un nouvel onglet)">Demander un devis personnalisé</a>
+                </li>
+
+            </ul>
+
+            <p class="services-note">Les tarifs indiqués sont des prix de départ : chaque projet fait l'objet d'un devis personnalisé selon vos besoins.</p>
+        </section>
+
+        <!-- Appel à l'action -->
+        <section class="section" id="appel-action">
+            <h2>Un projet particulier&nbsp;?</h2>
+            <p>Parlez-nous de votre besoin : nous vous proposerons une solution adaptée.</p>
+
+            <div class="actions">
+                <a href="../index.html#contact" class="bouton">Nous contacter</a>
+                <a href="realisations.html" class="bouton-contour">Voir nos réalisations</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <p>&copy; 2026 MRX Créative. Tous droits réservés.</p>
+    </footer>
+
+    <div class="boutons-flottants">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer en mode sombre">
+            <svg class="icone-lune" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icone-soleil" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+
+        <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site%20MRX%20Cr%C3%A9ative."
+           class="whatsapp-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Nous écrire sur WhatsApp">
+            <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+            </svg>
+        </a>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
