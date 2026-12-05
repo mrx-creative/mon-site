@@ -310,7 +310,7 @@ nav a[aria-current] {
 /* ===== 7. Pied de page ===== */
 
 .pied {
-   
+    padding: 2.5rem 5% 1.5rem;
     background-color: var(--couleur-principale);
     color: white;
     font-size: 0.875rem;
@@ -321,6 +321,8 @@ nav a[aria-current] {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
     gap: 1.5rem 3rem;
 }
 
@@ -346,7 +348,7 @@ nav a[aria-current] {
 .pied-copyright {
     margin-top: 2rem;
     padding-top: 1.25rem;
-    padding-right: 4.5rem;      /* laisse la place aux boutons flottants */
+    padding-right: 4.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     opacity: 0.75;
 }
@@ -496,7 +498,8 @@ nav a[aria-current] {
 }
 
 .portrait {
-    flex: 0 0 auto;
+    flex: 0 0 220px;
+    max-width: 100%;
     text-align: center;
 }
 
