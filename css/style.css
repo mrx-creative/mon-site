@@ -308,14 +308,48 @@ nav a[aria-current] {
 
 
 /* ===== 7. Pied de page ===== */
+
 .pied {
-    font-size: 0.875rem;
+   
     background-color: var(--couleur-principale);
     color: white;
+    font-size: 0.875rem;
     text-align: center;
-    padding: 1.5rem;
 }
 
+.pied-liens {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+}
+
+.pied-liens a {
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.pied-liens a:hover {
+    color: var(--couleur-accent);
+    border-bottom-color: var(--couleur-accent);
+}
+
+.pied-liens p {
+    margin-top: 0.25rem;
+    opacity: 0.75;
+}
+
+.pied-copyright {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    padding-right: 4.5rem;      /* laisse la place aux boutons flottants */
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    opacity: 0.75;
+}
 
 /* ===== 8. Boutons flottants (thème + WhatsApp) ===== */
 .boutons-flottants {
