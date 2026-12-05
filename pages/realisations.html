@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez les réalisations de MRX Créative : sites web, développement, applications mobiles et design graphique.">
+    <script>
+        (() => {
+            let theme = null;
+            try {
+                theme = localStorage.getItem("theme");
+            } catch (erreur) {}
+
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+    <title>Nos réalisations | MRX Créative</title>
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header class="entete">
+        <a href="../index.html" class="title">
+            <img class="logo" src="../images/logo.png" alt="Logo de MRX Créative">
+            <span>mrx-créative</span>
+        </a>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="../index.html" data-section="accueil">Accueil</a></li>
+                <li><a href="a-propos.html" data-section="apropos">À propos</a></li>
+                <li><a href="realisations.html" data-section="realisations" aria-current="page">Nos réalisations</a></li>
+                <li><a href="../index.html#contact" data-section="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1 et 2. Titre et introduction -->
+        <section class="page-intro">
+            <div class="page-intro-contenu">
+                <h1>Nos réalisations</h1>
+                <p>Découvrez quelques-unes de nos réalisations récentes. Nous sommes fiers de partager nos projets avec vous.</p>
+            </div>
+        </section>
+
+        <!-- 3 et 4. Filtre et galerie de projets -->
+        <section class="section section-large" id="galerie">
+            <h2>Nos projets</h2>
+
+            <div class="filtres">
+                <label for="filtre-categorie">Filtrer par catégorie</label>
+                <select id="filtre-categorie">
+                    <option value="toutes">Toutes les catégories</option>
+                    <option value="web-design">Web design</option>
+                    <option value="developpement">Développement</option>
+                    <option value="applications-mobiles">Applications mobiles</option>
+                    <option value="design-graphique">Design graphique</option>
+                </select>
+                <p class="filtre-message" id="filtre-message" aria-live="polite"></p>
+            </div>
+
+            <ul class="projets">
+
+                <!-- Projet web : bouton qui mène au site -->
+                <li class="carte" data-categorie="web-design">
+                    <img class="carte-image" src="../images/realisations/portfolio.jpg" alt="Capture d'écran du portfolio MRX Créative" width="640" height="400" loading="lazy">
+                    <div class="carte-corps">
+                        <span class="carte-categorie">Web design</span>
+                        <h3>Portfolio MRX Créative</h3>
+                        <p>Conception et mise en ligne d'un portfolio pour présenter nos créations et nos services.</p>
+                        <a href="https://mrx-creative.github.io/portfolio-ruben-mbaya/" class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Voir le site Portfolio MRX Créative (s'ouvre dans un nouvel onglet)">Voir le site</a>
+                    </div>
+                </li>
+
+                <!-- Projet de développement -->
+                <li class="carte" data-categorie="developpement">
+                    <img class="carte-image" src="../images/realisations/app-gestion-xyz.jpg" alt="Capture d'écran de l'application de gestion pour XYZ" width="640" height="400" loading="lazy">
+                    <div class="carte-corps">
+                        <span class="carte-categorie">Développement</span>
+                        <h3>Application de gestion pour XYZ</h3>
+                        <p>Conception et développement d'une application de gestion sur mesure.</p>
+                        <a href="https://example.com" class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Découvrir Application de gestion pour XYZ (s'ouvre dans un nouvel onglet)">Découvrir</a>
+                    </div>
+                </li>
+
+                <!-- Application mobile -->
+                <li class="carte" data-categorie="applications-mobiles">
+                    <img class="carte-image" src="../images/realisations/app-mobile-abc.jpg" alt="Capture d'écran de l'application mobile pour ABC" width="640" height="400" loading="lazy">
+                    <div class="carte-corps">
+                        <span class="carte-categorie">Applications mobiles</span>
+                        <h3>Application mobile pour ABC</h3>
+                        <p>Conception de l'interface et développement d'une application simple et rapide.</p>
+                        <a href="https://example.com" class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Découvrir Application mobile pour ABC (s'ouvre dans un nouvel onglet)">Découvrir</a>
+                    </div>
+                </li>
+
+                <!-- Design graphique : le bouton ouvre une fenêtre avec les images et la vidéo du processus -->
+                <li class="carte" data-categorie="design-graphique">
+                    <img class="carte-image" src="../images/realisations/identite.jpg" alt="Aperçu de l'identité visuelle créée pour ABC" width="640" height="400" loading="lazy">
+                    <div class="carte-corps">
+                        <span class="carte-categorie">Design graphique</span>
+                        <h3>Identité visuelle pour ABC</h3>
+                        <p>Création du logo et de la charte graphique.</p>
+                        <button type="button" class="bouton" data-ouvrir="design-identite" aria-label="Découvrir Identité visuelle pour ABC">Découvrir</button>
+                    </div>
+
+                    <dialog class="visionneuse" id="design-identite" aria-labelledby="design-identite-titre">
+                        <div class="visionneuse-entete">
+                            <h3 id="design-identite-titre">Identité visuelle pour ABC</h3>
+                            <button type="button" class="visionneuse-fermer" aria-label="Fermer">&times;</button>
+                        </div>
+                        <div class="visionneuse-contenu">
+                            <img src="../images/realisations/identite-1.jpg" alt="Logo et déclinaisons de l'identité visuelle pour ABC" loading="lazy">
+                            <img src="../images/realisations/identite-2.jpg" alt="Charte graphique pour ABC" loading="lazy">
+                            <video controls preload="none" poster="../images/realisations/identite-processus.jpg">
+                                <source src="../videos/identite-processus.mp4" type="video/mp4">
+                                Votre navigateur ne peut pas lire cette vidéo.
+                            </video>
+                        </div>
+                    </dialog>
+                </li>
+
+                <!-- Design graphique : images seulement -->
+                <li class="carte" data-categorie="design-graphique">
+                    <img class="carte-image" src="../images/realisations/affiches.jpg" alt="Aperçu des affiches et visuels de communication" width="640" height="400" loading="lazy">
+                    <div class="carte-corps">
+                        <span class="carte-categorie">Design graphique</span>
+                        <h3>Affiches et visuels de communication</h3>
+                        <p>Création de visuels pour les réseaux sociaux et l'impression.</p>
+                        <button type="button" class="bouton" data-ouvrir="design-affiches" aria-label="Découvrir Affiches et visuels de communication">Découvrir</button>
+                    </div>
+
+                    <dialog class="visionneuse" id="design-affiches" aria-labelledby="design-affiches-titre">
+                        <div class="visionneuse-entete">
+                            <h3 id="design-affiches-titre">Affiches et visuels de communication</h3>
+                            <button type="button" class="visionneuse-fermer" aria-label="Fermer">&times;</button>
+                        </div>
+                        <div class="visionneuse-contenu">
+                            <img src="../images/realisations/affiches-1.jpg" alt="Affiche de communication, version 1" loading="lazy">
+                            <img src="../images/realisations/affiches-2.jpg" alt="Visuel pour les réseaux sociaux" loading="lazy">
+                        </div>
+                    </dialog>
+                </li>
+
+            </ul>
+
+            <p class="projets-vide" id="projets-vide" hidden>Aucun projet dans cette catégorie pour le moment.</p>
+        </section>
+
+        <!-- 5. Appel à l'action -->
+        <section class="section" id="appel-action">
+            <h2>Un projet en tête&nbsp;?</h2>
+            <p>Découvrez nos services, ou contactez-nous pour en discuter.</p>
+
+            <div class="actions">
+                <a href="../index.html#apropos" class="bouton">Découvrez nos services</a>
+                <a href="../index.html#contact" class="bouton-contour">Nous contacter</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <p>&copy; 2026 MRX Créative. Tous droits réservés.</p>
+    </footer>
+
+    <div class="boutons-flottants">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer en mode sombre">
+            <svg class="icone-lune" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icone-soleil" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+
+        <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site%20MRX%20Cr%C3%A9ative."
+           class="whatsapp-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Nous écrire sur WhatsApp">
+            <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+            </svg>
+        </a>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

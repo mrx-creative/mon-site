@@ -126,3 +126,64 @@ if (sectionsSuivies.length > 0) {
     window.addEventListener("resize", majSectionActive);
     majSectionActive();
 }
+
+// ===== Page « Nos réalisations » : filtre par catégorie =====
+const filtreCategorie = document.getElementById("filtre-categorie");
+const cartesProjets = document.querySelectorAll(".projets .carte");
+const messageFiltre = document.getElementById("filtre-message");
+const messageVide = document.getElementById("projets-vide");
+
+function filtrerProjets() {
+    const choix = filtreCategorie.value;
+    let visibles = 0;
+
+    cartesProjets.forEach((carte) => {
+        const correspond = choix === "toutes" || carte.dataset.categorie === choix;
+        carte.hidden = !correspond;
+
+        if (correspond) {
+            visibles++;
+        }
+    });
+
+    messageFiltre.textContent = visibles <= 1 ? visibles + " projet affiché" : visibles + " projets affichés";
+    messageVide.hidden = visibles > 0;
+}
+
+if (filtreCategorie) {
+    filtreCategorie.addEventListener("change", filtrerProjets);
+    filtrerProjets();
+}
+
+
+// ===== Fenêtres de visionnage (design graphique : images et vidéos) =====
+document.querySelectorAll("[data-ouvrir]").forEach((bouton) => {
+    const fenetre = document.getElementById(bouton.dataset.ouvrir);
+
+    if (fenetre) {
+        bouton.addEventListener("click", () => {
+            fenetre.showModal();
+        });
+    }
+});
+
+document.querySelectorAll("dialog.visionneuse").forEach((fenetre) => {
+    // Bouton « fermer »
+    fenetre.querySelector(".visionneuse-fermer").addEventListener("click", () => {
+        fenetre.close();
+    });
+
+    // Clic sur le fond sombre, en dehors de la fenêtre
+    fenetre.addEventListener("click", (evenement) => {
+        if (evenement.target === fenetre) {
+            fenetre.close();
+        }
+    });
+
+    // À la fermeture (bouton, touche Échap ou fond) : on met les vidéos en pause
+    fenetre.addEventListener("close", () => {
+        fenetre.querySelectorAll("video").forEach((video) => {
+            video.pause();
+        });
+    });
+});

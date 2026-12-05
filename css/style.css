@@ -498,6 +498,210 @@ nav a[aria-current] {
     margin-top: 0;
 }
 
+/* ===== Page « Nos réalisations » ===== */
+
+/* Section plus large pour la galerie */
+.section-large {
+    max-width: 1100px;
+}
+
+/* Les <button> prennent l'apparence des liens .bouton */
+button.bouton {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* Filtre par catégorie */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1.5rem;
+}
+
+.filtres label {
+    font-weight: bold;
+    color: var(--couleur-titre);
+}
+
+.filtres select {
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--couleur-titre);
+    border-radius: 6px;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font: inherit;
+    cursor: pointer;
+}
+
+.filtres select:focus-visible {
+    outline: 3px solid var(--couleur-texte);
+    outline-offset: 3px;
+}
+
+.filtre-message {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+/* Galerie : une grille de cartes qui s'adapte à la largeur de l'écran */
+.projets {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.carte {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--couleur-fond-clair);
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Sans cette règle, display: flex annulerait l'attribut hidden */
+.carte[hidden] {
+    display: none;
+}
+
+.carte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.carte-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background-color: rgba(128, 128, 128, 0.2);
+}
+
+.carte-corps {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+}
+
+.carte-categorie {
+    align-self: flex-start;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--couleur-accent);
+    color: var(--couleur-principale);
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.carte-corps h3 {
+    color: var(--couleur-titre);
+}
+
+.carte-corps p {
+    margin-bottom: 0.75rem;
+}
+
+/* Le bouton se place toujours en bas de la carte, aligné à gauche */
+.carte-corps .bouton {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.projets-vide {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1px dashed rgba(128, 128, 128, 0.6);
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Fenêtre de visionnage (design graphique : images et vidéos) */
+.visionneuse {
+    width: min(900px, 94vw);
+    max-height: 90vh;
+    margin: auto;               /* le reset global (* { margin: 0 }) la collerait en haut à gauche */
+    overflow: hidden;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+}
+
+.visionneuse[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.visionneuse::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.visionneuse-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--couleur-principale);
+    color: white;
+}
+
+.visionneuse-entete h3 {
+    font-size: 1.1rem;
+}
+
+.visionneuse-fermer {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--couleur-accent);
+    color: var(--couleur-principale);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.visionneuse-fermer:hover {
+    background-color: var(--couleur-accent-survol);
+}
+
+.visionneuse-fermer:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.visionneuse-contenu {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.visionneuse-contenu img,
+.visionneuse-contenu video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.visionneuse-contenu video {
+    background-color: #000;
+}
+
+/* Empêche la page de défiler derrière la fenêtre ouverte */
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
 
 /* ===== 10. Adaptation mobile (toujours en dernier) ===== */
 @media (max-width: 700px) {
