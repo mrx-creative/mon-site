@@ -127,6 +127,7 @@ if (sectionsSuivies.length > 0) {
     majSectionActive();
 }
 
+
 // ===== Page « Nos réalisations » : filtre par catégorie =====
 const filtreCategorie = document.getElementById("filtre-categorie");
 const cartesProjets = document.querySelectorAll(".projets .carte");
@@ -157,16 +158,8 @@ if (filtreCategorie) {
 
 
 // ===== Fenêtres de visionnage (design graphique : images et vidéos) =====
-document.querySelectorAll("[data-ouvrir]").forEach((bouton) => {
-    const fenetre = document.getElementById(bouton.dataset.ouvrir);
 
-    if (fenetre) {
-        bouton.addEventListener("click", () => {
-            fenetre.showModal();
-        });
-    }
-});
-
+// Ouverture : chaque bouton « Découvrir » ouvre la fenêtre indiquée dans son data-ouvrir
 document.querySelectorAll("[data-ouvrir]").forEach((bouton) => {
     const fenetre = document.getElementById(bouton.dataset.ouvrir);
 
@@ -182,6 +175,18 @@ document.querySelectorAll("[data-ouvrir]").forEach((bouton) => {
         });
     }
 });
+
+// Fermeture : bouton ✕, clic sur le fond sombre, touche Échap
+document.querySelectorAll("dialog.visionneuse").forEach((fenetre) => {
+    // Bouton « fermer »
+    const boutonFermer = fenetre.querySelector(".visionneuse-fermer");
+
+    if (boutonFermer) {
+        boutonFermer.addEventListener("click", () => {
+            fenetre.close();
+        });
+    }
+
     // Clic sur le fond sombre, en dehors de la fenêtre
     fenetre.addEventListener("click", (evenement) => {
         if (evenement.target === fenetre) {
