@@ -842,6 +842,307 @@ body:has(dialog[open]) {
 }
 
 
+/* CHAMPS DU FORMULAIRE */
+.champ-formulaire input,
+.champ-formulaire textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1.5px solid #888888;
+    border-radius: 7px;
+    background: var(--fond);
+    color: var(--texte);
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* PLACEHOLDER */
+.champ-formulaire input::placeholder,
+.champ-formulaire textarea::placeholder {
+    color: #888888;
+    opacity: 1;
+}
+
+/* LORSQU'ON CLIQUE DANS UN CHAMP */
+.champ-formulaire input:focus,
+.champ-formulaire textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(232, 163, 61, 0.15);
+}
+
+/* CHAMP DE TÉLÉCHARGEMENT */
+.champ-formulaire input[type="file"] {
+    border: 1.5px solid #888888;
+    cursor: pointer;
+}
+@media (max-width: 700px) {
+    .form-temoignage {
+        padding: 20px;
+    }
+}
+
+
+
+/* SECTION FAQ */
+.faq-section {
+    max-width: 950px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* QUESTIONS */
+.faq-item {
+    margin: 15px 0;
+    border: 1px solid #888888;
+    border-radius: 9px;
+    background: var(--fond-secondaire);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.faq-item[open] {
+    border-color: var(--accent);
+}
+
+/* TITRE DE LA QUESTION */
+.faq-item summary {
+    padding: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--texte);
+    line-height: 1.6;
+    list-style: none;
+    position: relative;
+    padding-right: 50px;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+/* RÉPONSE */
+.faq-item p {
+    padding: 0 20px 20px;
+    margin: 0;
+    color: var(--texte-secondaire);
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .faq-item summary {
+        padding: 16px 45px 16px 15px;
+    }
+
+    .faq-item p {
+        padding: 0 15px 16px;
+    }
+}
+
+
+/* Fenêtre de visionnage (design graphique) : fond sombre, comme une salle de projection */
+.visionneuse {
+    width: min(1100px, 96vw);
+    max-width: 96vw;
+    max-height: 92vh;
+    margin: auto;               /* le reset global (* { margin: 0 }) la collerait en haut à gauche */
+    overflow: hidden;
+    border: none;
+    border-radius: 12px;
+    background-color: #0b1220;
+    color: #e6ebf2;
+}
+
+.visionneuse[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.visionneuse::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Barre du haut : catégorie à gauche, bouton fermer à droite (toujours visible) */
+.visionneuse-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.visionneuse-categorie {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+.visionneuse-fermer {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--couleur-accent);
+    color: var(--couleur-principale);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.visionneuse-fermer:hover {
+    background-color: var(--couleur-accent-survol);
+}
+
+.visionneuse-fermer:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+/* Zone qui défile : le titre, la description, puis les médias */
+.visionneuse-defilement {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem 1.25rem 2rem;
+}
+
+.visionneuse-titre {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    line-height: 1.15;
+    color: #ffffff;
+}
+
+.visionneuse-description {
+    max-width: 65ch;
+    margin-bottom: 1.5rem;
+    color: #c8d0dc;
+}
+
+/* Mise en page : une colonne sur téléphone (la vidéo en premier),
+   deux colonnes sur grand écran (photos à gauche, vidéo à droite) */
+.visionneuse-corps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.visionneuse-photos {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+}
+
+.visionneuse-photos--grille {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+/* Galerie : toutes les vignettes ont le même format, sans couper les visuels */
+.visionneuse-photos--grille img {
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    background-color: #111b2e;
+}
+
+.visionneuse-corps img,
+.visionneuse-corps video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.visionneuse-corps video {
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+}
+
+.visionneuse-corps figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #c8d0dc;
+}
+
+.visionneuse-corps figcaption strong {
+    display: block;
+    color: #ffffff;
+}
+
+/* Informations du projet (client, catégorie, livrables) */
+.projet-infos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.9rem;
+}
+
+.projet-infos dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9aa6b8;
+}
+
+.projet-infos dd {
+    color: #e6ebf2;
+}
+
+@media (min-width: 800px) {
+    .visionneuse-defilement {
+        padding: 2rem 2rem 2.5rem;
+    }
+
+    .visionneuse-corps {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: start;
+        gap: 2rem;
+    }
+
+    .visionneuse-photos {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .visionneuse-video {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* Sans vidéo : la galerie occupe toute la largeur */
+    .visionneuse-corps--galerie {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* La vidéo reste visible pendant qu'on fait défiler les photos (si l'écran est assez haut) */
+@media (min-width: 800px) and (min-height: 700px) {
+    .visionneuse-video {
+        position: sticky;
+        top: 0;
+    }
+}
+
+
+
 /* ===== 10. Adaptation mobile (toujours en dernier) ===== */
 @media (max-width: 700px) {
     /* En-tête compact, car il reste affiché en haut de l'écran */

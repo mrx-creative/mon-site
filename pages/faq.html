@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Consultez les réponses aux questions fréquentes sur les services de MRX Créative : développement d'applications, création de sites web, installation de systèmes et assistance informatique.">
+
+    <title>FAQ | MRX Créative</title>
+
+    <script>
+        (() => {
+            let theme = null;
+            try {
+                theme = localStorage.getItem("theme");
+            } catch (erreur) {}
+
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- EN-TÊTE -->
+    <header class="entete">
+        <a href="../index.html" class="title">
+            <img class="logo" src="../images/logo.png" alt="Logo de MRX Créative">
+            <span>mrx-créative</span>
+        </a>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="../index.html#accueil" data-section="accueil">Accueil</a></li>
+                <li><a href="../index.html#services" data-section="Services">Services</a></li>
+                <li><a href="../index.html#realisations" data-section="realisations">Réalisations</a></li>
+                <li><a href="../index.html#apropos" data-section="apropos">À propos</a></li>
+                <li><a href="../index.html#contact" data-section="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+        <section class="page-intro">
+            <div class="page-intro-contenu">
+                <h1>Foire Aux Questions</h1>
+
+                <p>
+                    Vous avez des questions sur nos services de développement
+                    d'applications, création de sites web, installation de
+                    systèmes, gestion des données et assistance informatique ?
+                    Consultez nos réponses aux questions les plus fréquentes.
+                </p>
+            </div>
+        </section>
+
+        <!-- DÉVELOPPEMENT D'APPLICATIONS -->
+        <section class="section faq-section">
+            <h2>Développement d'applications</h2>
+
+            <details class="faq-item">
+                <summary>Quels sont les types d'applications que vous développez ?</summary>
+                <p>
+                    Nous développons des applications mobiles et web
+                    pour les entreprises et les particuliers.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment fonctionne le processus de développement d'applications ?</summary>
+                <p>
+                    Nous suivons une approche agile pour développer
+                    des applications personnalisées qui répondent
+                    aux besoins de nos clients.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Quels sont les coûts associés au développement d'applications ?</summary>
+                <p>
+                    Les coûts varient en fonction de la complexité de
+                    l'application et des fonctionnalités requises.
+                    Nous fournissons des devis personnalisés pour chaque projet.
+                </p>
+            </details>
+        </section>
+
+        <!-- CRÉATION DE SITES WEB -->
+        <section class="section faq-section">
+            <h2>Création de sites web</h2>
+
+            <details class="faq-item">
+                <summary>Quels sont les types de sites web que vous créez ?</summary>
+                <p>
+                    Nous créons des sites web vitrines, des sites e-commerce,
+                    des blogs et des applications web personnalisées.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment fonctionne le processus de création de sites web ?</summary>
+                <p>
+                    Nous suivons une approche de conception centrée sur
+                    l'utilisateur pour créer des sites web qui sont à la fois
+                    esthétiques et fonctionnels.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Quels sont les coûts associés à la création de sites web ?</summary>
+                <p>
+                    Les coûts varient en fonction de la complexité du site web
+                    et des fonctionnalités requises. Nous fournissons des
+                    devis personnalisés pour chaque projet.
+                </p>
+            </details>
+        </section>
+
+        <!-- INSTALLATION DE SYSTÈMES -->
+        <section class="section faq-section">
+            <h2>Installation de systèmes</h2>
+
+            <details class="faq-item">
+                <summary>Quels sont les types de systèmes que vous installez ?</summary>
+                <p>
+                    Nous installons des systèmes de gestion de données,
+                    des systèmes de sécurité et des systèmes de réseau.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment fonctionne le processus d'installation de systèmes ?</summary>
+                <p>
+                    Nous suivons une approche méthodique pour installer
+                    des systèmes qui répondent aux besoins de nos clients.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Quels sont les coûts associés à l'installation de systèmes ?</summary>
+                <p>
+                    Les coûts varient en fonction de la complexité du système
+                    et des fonctionnalités requises. Nous fournissons des
+                    devis personnalisés pour chaque projet.
+                </p>
+            </details>
+        </section>
+
+        <!-- GESTION DES DONNÉES -->
+        <section class="section faq-section">
+            <h2>Gestion des données</h2>
+
+            <details class="faq-item">
+                <summary>Comment gérez-vous les données de nos clients ?</summary>
+                <p>
+                    Nous suivons les meilleures pratiques de sécurité
+                    et de confidentialité pour protéger les données
+                    de nos clients.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Quels sont les avantages de la gestion des données ?</summary>
+                <p>
+                    La gestion des données nous permet de mieux comprendre
+                    les besoins de nos clients et de leur fournir
+                    des solutions personnalisées.
+                </p>
+            </details>
+        </section>
+
+        <!-- ASSISTANCE INFORMATIQUE -->
+        <section class="section faq-section">
+            <h2>Assistance informatique</h2>
+
+            <details class="faq-item">
+                <summary>Quels sont les types de services d'assistance informatique que vous offrez ?</summary>
+                <p>
+                    Nous offrons des services de dépannage, de maintenance
+                    et de support technique pour les ordinateurs et les systèmes.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment fonctionne le processus d'assistance informatique ?</summary>
+                <p>
+                    Nous suivons une approche proactive pour résoudre
+                    les problèmes techniques et minimiser les temps d'arrêt.
+                </p>
+            </details>
+        </section>
+
+        <!-- PAIEMENT ET FACTURATION -->
+        <section class="section faq-section">
+            <h2>Paiement et facturation</h2>
+
+            <details class="faq-item">
+                <summary>Quels sont les modes de paiement acceptés ?</summary>
+                <p>
+                    Nous acceptons les paiements par carte de crédit,
+                    par chèque et par virement bancaire.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Comment fonctionne la facturation ?</summary>
+                <p>
+                    Nous fournissons des factures détaillées pour
+                    chaque projet ou service rendu.
+                </p>
+            </details>
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="pied">
+        <nav class="pied-nav" aria-label="Liens complémentaires">
+            <ul class="pied-liens">
+                <li>
+                    <a href="blog.html">Blog</a>
+                    <p>Actualités et astuces</p>
+                </li>
+                <li>
+                    <a href="temoignages.html">Témoignages</a>
+                    <p>Ce que nos clients disent de nous</p>
+                </li>
+                <li>
+                    <a href="faq.html" aria-current="page">FAQ</a>
+                    <p>Questions fréquentes</p>
+                </li>
+            </ul>
+        </nav>
+
+        <p class="pied-copyright">
+            &copy; 2026 MRX Créative. Tous droits réservés.
+        </p>
+    </footer>
+
+    <!-- BOUTONS FLOTTANTS -->
+    <div class="boutons-flottants">
+
+        <button class="theme-toggle" aria-label="Changer de thème">
+            <!-- Conserve ici le SVG exact de ton bouton de thème existant -->
+        </button>
+
+        <a class="whatsapp-btn"
+           href="https://wa.me/243979385552?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site%20MRX%20Cr%C3%A9ative."
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Contacter MRX Créative sur WhatsApp">
+            <!-- Conserve ici le SVG exact de ton bouton WhatsApp existant -->
+        </a>
+
+    </div>
+
+    <script src="../js/main.js"></script>
+
+</body>
+</html>

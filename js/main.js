@@ -167,12 +167,21 @@ document.querySelectorAll("[data-ouvrir]").forEach((bouton) => {
     }
 });
 
-document.querySelectorAll("dialog.visionneuse").forEach((fenetre) => {
-    // Bouton « fermer »
-    fenetre.querySelector(".visionneuse-fermer").addEventListener("click", () => {
-        fenetre.close();
-    });
+document.querySelectorAll("[data-ouvrir]").forEach((bouton) => {
+    const fenetre = document.getElementById(bouton.dataset.ouvrir);
 
+    if (fenetre) {
+        bouton.addEventListener("click", () => {
+            fenetre.showModal();
+
+            // La fenêtre s'ouvre toujours en haut du contenu
+            const zone = fenetre.querySelector(".visionneuse-defilement");
+            if (zone) {
+                zone.scrollTop = 0;
+            }
+        });
+    }
+});
     // Clic sur le fond sombre, en dehors de la fenêtre
     fenetre.addEventListener("click", (evenement) => {
         if (evenement.target === fenetre) {

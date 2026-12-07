@@ -18,7 +18,7 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <title>Nos réalisations | MRX Créative</title>
+    <title>Réalisations | MRX Créative</title>
     <link rel="icon" href="../images/logo.png">
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -33,9 +33,9 @@
         <nav>
             <ul class="menu">
                 <li><a href="../index.html" data-section="accueil">Accueil</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="a-propos.html" data-section="apropos">À propos</a></li>
-                <li><a href="realisations.html" data-section="realisations" aria-current="page">Nos réalisations</a></li>
+                <li><a href="../index.html#services" data-section="services">Services</a></li>
+                <li><a href="realisations.html" data-section="realisations" aria-current="page">Réalisations</a></li>
+                <li><a href="../index.html#apropos" data-section="apropos">À propos</a></li>
                 <li><a href="../index.html#contact" data-section="contact">Contact</a></li>
             </ul>
         </nav>
@@ -59,8 +59,10 @@
                 <select id="filtre-categorie">
                     <option value="toutes">Toutes les catégories</option>
                     <option value="web-design">Web design</option>
+                    <!-- Réactive ces catégories quand tu auras des projets à y mettre :
                     <option value="developpement">Développement</option>
                     <option value="applications-mobiles">Applications mobiles</option>
+                    -->
                     <option value="design-graphique">Design graphique</option>
                 </select>
                 <p class="filtre-message" id="filtre-message" aria-live="polite"></p>
@@ -70,66 +72,87 @@
 
                 <!-- Projet web : bouton qui mène au site -->
                 <li class="carte" data-categorie="web-design">
-                    <img class="carte-image" src="../images/realisations/portfolio.jpg" alt="Capture d'écran du portfolio MRX Créative" width="640" height="400" loading="lazy">
+                    <img class="carte-image" src="../images/realisations/portfolio.png" alt="Capture d'écran du portfolio de MBAYA MBAYA Ruben" width="640" height="400" loading="lazy">
                     <div class="carte-corps">
                         <span class="carte-categorie">Web design</span>
-                        <h3>Portfolio MRX Créative</h3>
+                        <h3>Portfolio MBAYA MBAYA Ruben</h3>
                         <p>Conception et mise en ligne d'un portfolio pour présenter nos créations et nos services.</p>
-                        <a href="https://mrx-creative.github.io/portfolio-ruben-mbaya/" class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Voir le site Portfolio MRX Créative (s'ouvre dans un nouvel onglet)">Voir le site</a>
+                        <a href="https://mrx-creative.github.io/portfolio-ruben-mbaya/" class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Voir le site Portfolio MBAYA MBAYA Ruben (s'ouvre dans un nouvel onglet)">Voir le site</a>
                     </div>
                 </li>
 
-                <!-- Projet de développement -->
-                <li class="carte" data-categorie="developpement">
-                    <img class="carte-image" src="../images/realisations/app-gestion-xyz.jpg" alt="Capture d'écran de l'application de gestion pour XYZ" width="640" height="400" loading="lazy">
-                    <div class="carte-corps">
-                        <span class="carte-categorie">Développement</span>
-                        <h3>Application de gestion pour XYZ</h3>
-                        <p>Conception et développement d'une application de gestion sur mesure.</p>
-                        <a href="https://example.com" class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Découvrir Application de gestion pour XYZ (s'ouvre dans un nouvel onglet)">Découvrir</a>
-                    </div>
-                </li>
-
-                <!-- Application mobile -->
-                <li class="carte" data-categorie="applications-mobiles">
-                    <img class="carte-image" src="../images/realisations/app-mobile-abc.jpg" alt="Capture d'écran de l'application mobile pour ABC" width="640" height="400" loading="lazy">
-                    <div class="carte-corps">
-                        <span class="carte-categorie">Applications mobiles</span>
-                        <h3>Application mobile pour ABC</h3>
-                        <p>Conception de l'interface et développement d'une application simple et rapide.</p>
-                        <a href="https://example.com" class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Découvrir Application mobile pour ABC (s'ouvre dans un nouvel onglet)">Découvrir</a>
-                    </div>
-                </li>
-
-                <!-- Design graphique : le bouton ouvre une fenêtre avec les images et la vidéo du processus -->
+                <!-- Design graphique : photos, vidéo du processus et informations du projet -->
                 <li class="carte" data-categorie="design-graphique">
-                    <img class="carte-image" src="../images/realisations/id.png" alt="Aperçu de l'identité visuelle créée pour ABC" width="640" height="400" loading="lazy">
+                    <img class="carte-image" src="../images/realisations/identitemrx.png" alt="Aperçu de l'identité visuelle de MRX Créative" width="640" height="400" loading="lazy">
                     <div class="carte-corps">
                         <span class="carte-categorie">Design graphique</span>
-                        <h3>Identité visuelle pour Chris event</h3>
+                        <h3>Identité visuelle pour MRX Créative</h3>
                         <p>Création du logo et de la charte graphique.</p>
-                        <button type="button" class="bouton" data-ouvrir="design-identite" aria-label="Découvrir Identité visuelle pour ABC">Découvrir</button>
+                        <button type="button" class="bouton" data-ouvrir="design-identite" aria-label="Découvrir Identité visuelle pour MRX Créative">Découvrir</button>
                     </div>
 
                     <dialog class="visionneuse" id="design-identite" aria-labelledby="design-identite-titre">
                         <div class="visionneuse-entete">
-                            <h3 id="design-identite-titre">Identité visuelle pour Chris event</h3>
+                            <p class="visionneuse-categorie">Design graphique</p>
                             <button type="button" class="visionneuse-fermer" aria-label="Fermer">&times;</button>
                         </div>
-                        <div class="visionneuse-contenu">
-                            <img src="../images/realisations/ide.jpg" alt="Logo et déclinaisons de l'identité visuelle pour ABC" loading="lazy">
-                            <img src="../images/realisations/identite-2.jpg" alt="Charte graphique pour ABC" loading="lazy">
-                            <video controls preload="none" poster="../images/realisations/identite-processus.jpg">
-                                <source src="../videos/identite-processus.mp4" type="video/mp4">
-                                Votre navigateur ne peut pas lire cette vidéo.
-                            </video>
+
+                        <div class="visionneuse-defilement">
+                            <h3 class="visionneuse-titre" id="design-identite-titre">Identité visuelle pour MRX Créative</h3>
+                            <p class="visionneuse-description">Création du logo et de la charte graphique de MRX Créative : une identité visuelle moderne, cohérente et facile à décliner sur tous les supports.</p>
+
+                            <div class="visionneuse-corps">
+
+                                <!-- Vidéo (à droite sur grand écran, en premier sur téléphone) -->
+                                <div class="visionneuse-video">
+                                    <figure>
+                                        <video controls preload="none" poster="../images/realisations/identite3.jpeg">
+                                            <source src="../videos/identitevid.mp4" type="video/mp4">
+                                            Votre navigateur ne peut pas lire cette vidéo.
+                                        </video>
+                                        <figcaption>
+                                            <strong>Le processus de création</strong>
+                                            Les grandes étapes de la conception de l'identité, en vidéo.
+                                        </figcaption>
+                                    </figure>
+
+                                    <dl class="projet-infos">
+                                        <dt>Client</dt>
+                                        <dd>MRX Créative</dd>
+                                        <dt>Catégorie</dt>
+                                        <dd>Design graphique</dd>
+                                        <dt>Livrables</dt>
+                                        <dd>Logo, charte graphique, vidéo du processus</dd>
+                                    </dl>
+                                </div>
+
+                                <!-- Photos (à gauche sur grand écran), chacune avec sa légende -->
+                                <div class="visionneuse-photos">
+                                    <figure>
+                                        <img src="../images/realisations/identite1.jpeg" alt="Logo de MRX Créative et ses déclinaisons" loading="lazy">
+                                        <figcaption>
+                                            <strong>Le logo</strong>
+                                            Le logo MRX Créative et ses déclinaisons.
+                                        </figcaption>
+                                    </figure>
+
+                                    <figure>
+                                        <img src="../images/realisations/identite2.png" alt="Charte graphique de MRX Créative" loading="lazy">
+                                        <figcaption>
+                                            <strong>La charte graphique</strong>
+                                            Les règles d'utilisation du logo, des couleurs et des typographies.
+                                        </figcaption>
+                                    </figure>
+                                </div>
+
+                            </div>
                         </div>
                     </dialog>
                 </li>
 
-                <!-- Design graphique : images seulement -->
+                <!-- Design graphique : galerie de visuels (sans vidéo) -->
                 <li class="carte" data-categorie="design-graphique">
-                    <img class="carte-image" src="../images/realisations/affiches.jpg" alt="Aperçu des affiches et visuels de communication" width="640" height="400" loading="lazy">
+                    <img class="carte-image" src="../images/realisations/affiches.png" alt="Aperçu des affiches et visuels de communication" width="640" height="400" loading="lazy">
                     <div class="carte-corps">
                         <span class="carte-categorie">Design graphique</span>
                         <h3>Affiches et visuels de communication</h3>
@@ -139,12 +162,49 @@
 
                     <dialog class="visionneuse" id="design-affiches" aria-labelledby="design-affiches-titre">
                         <div class="visionneuse-entete">
-                            <h3 id="design-affiches-titre">Affiches et visuels de communication</h3>
+                            <p class="visionneuse-categorie">Design graphique</p>
                             <button type="button" class="visionneuse-fermer" aria-label="Fermer">&times;</button>
                         </div>
-                        <div class="visionneuse-contenu">
-                            <img src="../images/realisations/affiches-1.jpg" alt="Affiche de communication, version 1" loading="lazy">
-                            <img src="../images/realisations/affiches-2.jpg" alt="Visuel pour les réseaux sociaux" loading="lazy">
+
+                        <div class="visionneuse-defilement">
+                            <h3 class="visionneuse-titre" id="design-affiches-titre">Affiches et visuels de communication</h3>
+                            <p class="visionneuse-description">Une sélection d'affiches et de visuels de communication, pensés pour les réseaux sociaux et l'impression.</p>
+
+                            <div class="visionneuse-corps visionneuse-corps--galerie">
+                                <div class="visionneuse-photos visionneuse-photos--grille">
+                                    <figure>
+                                        <img src="../images/realisations/nadia.png" alt="Affiche pour Nadia" loading="lazy">
+                                        <figcaption>
+                                            <strong>Affiche pour Nadia</strong>
+                                            Visuel de communication.
+                                        </figcaption>
+                                    </figure>
+
+                                    <figure>
+                                        <img src="../images/realisations/promo-decembre.png" alt="Visuel de la promotion de décembre" loading="lazy">
+                                        <figcaption>
+                                            <strong>Promotion de décembre</strong>
+                                            Visuel pour les réseaux sociaux.
+                                        </figcaption>
+                                    </figure>
+
+                                    <figure>
+                                        <img src="../images/realisations/shop-daniel.png" alt="Visuel pour Shop Daniel" loading="lazy">
+                                        <figcaption>
+                                            <strong>Shop Daniel</strong>
+                                            Visuel de communication.
+                                        </figcaption>
+                                    </figure>
+
+                                    <figure>
+                                        <img src="../images/realisations/store-bkl.png" alt="Visuel pour Store BKL" loading="lazy">
+                                        <figcaption>
+                                            <strong>Store BKL</strong>
+                                            Visuel de communication.
+                                        </figcaption>
+                                    </figure>
+                                </div>
+                            </div>
                         </div>
                     </dialog>
                 </li>
@@ -166,7 +226,7 @@
         </section>
     </main>
 
-        <footer class="pied">
+    <footer class="pied">
         <nav class="pied-nav" aria-label="Liens complémentaires">
             <ul class="pied-liens">
                 <li>
