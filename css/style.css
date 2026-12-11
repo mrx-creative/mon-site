@@ -353,6 +353,46 @@ nav a[aria-current] {
     opacity: 0.75;
 }
 
+/* Réseaux sociaux */
+.pied-reseaux {
+    margin-top: 2rem;
+    padding: 0 3.75rem;           /* garde la rangée à l'écart des boutons flottants */
+}
+
+.pied-reseaux-titre {
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.reseaux {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.reseaux a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    color: white;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.reseaux a:hover {
+    color: var(--couleur-principale);
+    background-color: var(--couleur-accent);
+    border-color: var(--couleur-accent);
+    transform: translateY(-2px);
+}
+
 /* ===== 8. Boutons flottants (thème + WhatsApp) ===== */
 .boutons-flottants {
     position: fixed;
