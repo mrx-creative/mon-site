@@ -1182,6 +1182,94 @@ body:has(dialog[open]) {
 }
 
 
+/* ===== Page « Mentions légales » ===== */
+.mentions-sommaire {
+    margin-bottom: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--couleur-fond-clair);
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    border-radius: 10px;
+}
+
+.mentions-sommaire h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+}
+
+.mentions-sommaire ol {
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.5rem;
+}
+
+.mentions-sommaire a {
+    color: var(--couleur-texte);
+}
+
+.mentions-sommaire a:hover {
+    color: var(--couleur-titre);
+}
+
+.mentions-bloc + .mentions-bloc {
+    margin-top: 2.5rem;
+}
+
+.mentions-bloc h2 {
+    font-size: 1.35rem;
+}
+
+.mentions-bloc ul {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+/* Les liens (téléphone, e-mail) gardent les couleurs du site, en mode clair comme en mode sombre */
+.mentions-bloc a {
+    color: var(--couleur-titre);
+    font-weight: bold;
+}
+
+.mentions-infos {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) 1fr;
+    gap: 0.6rem 1.5rem;
+    margin-top: 0.75rem;
+}
+
+.mentions-infos dt {
+    font-weight: bold;
+    color: var(--couleur-titre);
+}
+
+.mentions-maj {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Repère visible pour les informations qu'il te reste à compléter (retire la classe une fois fait) */
+.a-completer {
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    background-color: rgba(232, 163, 61, 0.3);
+}
+
+@media (max-width: 600px) {
+    .mentions-infos {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+
+    .mentions-infos dd {
+        margin-bottom: 0.75rem;
+    }
+}
+
 
 /* ===== 10. Adaptation mobile (toujours en dernier) ===== */
 @media (max-width: 700px) {
