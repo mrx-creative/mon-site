@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez les étapes clés pour créer un site web professionnel qui reflète votre entreprise.">
+    <script>
+        (() => {
+            let theme = null;
+            try {
+                theme = localStorage.getItem("theme");
+            } catch (erreur) {}
+
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+    <title>Comment créer un site web professionnel | Blog MRX Créative</title>
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header class="entete">
+        <a href="../index.html" class="title">
+            <img class="logo" src="../images/logo.png" alt="Logo de MRX Créative">
+            <span>mrx-créative</span>
+        </a>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="../index.html" data-section="accueil">Accueil</a></li>
+                <li><a href="a-propos.html" data-section="apropos">À propos</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="realisations.html" data-section="realisations">Nos réalisations</a></li>
+                <li><a href="../index.html#contact" data-section="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- En-tête de l'article : fil d'Ariane, catégorie, titre, informations -->
+        <section class="page-intro">
+            <div class="page-intro-contenu">
+                <nav class="fil-ariane" aria-label="Fil d'Ariane">
+                    <ol>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li aria-current="page">Comment créer un site web professionnel</li>
+                    </ol>
+                </nav>
+
+                <span class="article-categorie">Web design</span>
+                <h1>Comment créer un site web professionnel</h1>
+                <p class="article-meta"><time datetime="2026-12-14">14 décembre 2026</time> &middot; 3 min de lecture &middot; Par MRX Créative</p>
+            </div>
+        </section>
+
+        <!-- Article -->
+        <article class="section section-article">
+
+            <figure class="article-couverture">
+                <img src="../images/blog/site-web-professionnel.jpg" alt="Illustration : création d'un site web professionnel" width="1280" height="720">
+                <figcaption>Créer un site web professionnel, étape par étape.</figcaption>
+            </figure>
+
+            <div class="article-contenu">
+                <p class="article-chapeau">Découvrez les étapes clés pour créer un site web professionnel qui reflète votre entreprise.</p>
+
+                <p>Un site professionnel n'est pas seulement une belle vitrine : c'est un outil qui rassure vos clients, présente vos services et vous permet d'être contacté facilement. Voici les étapes à suivre, de l'idée à la mise en ligne.</p>
+
+                <h2>1. Définir vos objectifs et votre public</h2>
+                <p>Avant de choisir des couleurs ou des images, posez-vous trois questions :</p>
+                <ul>
+                    <li>À qui s'adresse le site ?</li>
+                    <li>Que doit faire le visiteur : vous appeler, demander un devis, acheter ?</li>
+                    <li>Quelles informations cherche-t-il en premier ?</li>
+                </ul>
+                <p>Vos réponses guideront tout le reste : les pages, les textes et les boutons.</p>
+
+                <h2>2. Choisir le nom de domaine et l'hébergement</h2>
+                <p>Le nom de domaine est l'adresse de votre site. Choisissez-le court, facile à retenir et proche du nom de votre entreprise. L'hébergement est l'espace où le site est stocké : privilégiez un service fiable, avec une bonne disponibilité et une connexion sécurisée (HTTPS).</p>
+
+                <aside class="article-astuce">
+                    <strong>À retenir</strong>
+                    <p>Notez dès le départ les identifiants de votre domaine et de votre hébergement dans un endroit sûr : vous en aurez besoin pour toutes les mises à jour.</p>
+                </aside>
+
+                <h2>3. Organiser les pages et la navigation</h2>
+                <p>Un site clair se résume souvent à quelques pages essentielles :</p>
+                <ul>
+                    <li>Accueil</li>
+                    <li>À propos</li>
+                    <li>Services</li>
+                    <li>Réalisations</li>
+                    <li>Contact</li>
+                </ul>
+                <p>Gardez un menu simple, le même sur toutes les pages, et placez un moyen de contact visible partout : téléphone, WhatsApp ou e-mail.</p>
+
+                <figure>
+                    <img src="../images/blog/site-web-professionnel-2.jpg" alt="Schéma de l'organisation des pages d'un site vitrine" width="1280" height="720" loading="lazy">
+                    <figcaption>L'organisation des pages d'un site vitrine.</figcaption>
+                </figure>
+
+                <h2>4. Soigner le design et l'affichage sur téléphone</h2>
+                <p>Choisissez une palette de couleurs et une ou deux polices, puis gardez-les sur toutes les pages. Beaucoup de visiteurs consultent un site depuis leur téléphone : il doit être lisible et facile à utiliser sur un petit écran. Testez-le sur plusieurs appareils avant de le publier.</p>
+
+                <h2>5. Rédiger des contenus clairs</h2>
+                <p>Des titres explicites, des paragraphes courts et un bouton d'action bien visible (« Demander un devis », « Nous contacter ») suffisent à guider le visiteur. Utilisez de vraies photos de vos réalisations, compressées pour ne pas ralentir la page.</p>
+
+                <!-- Vidéo (facultatif) : décommente ce bloc et remplace les noms de fichiers
+                <figure>
+                    <video controls preload="none" poster="../images/blog/ma-video.jpg">
+                        <source src="../videos/ma-video.mp4" type="video/mp4">
+                        Votre navigateur ne peut pas lire cette vidéo.
+                    </video>
+                    <figcaption>Légende de la vidéo.</figcaption>
+                </figure>
+                -->
+
+                <h2>6. Optimiser la vitesse et le référencement</h2>
+                <p>Un site rapide plaît aux visiteurs comme aux moteurs de recherche. Compressez vos images, évitez les éléments inutiles et donnez à chaque page un titre et une description uniques : ce sont eux qui s'affichent dans les résultats de recherche.</p>
+
+                <h2>7. Sécuriser et publier</h2>
+                <p>Avant la mise en ligne, vérifiez les liens, les formulaires et les mentions légales. Une fois le site en ligne, gardez-le à jour, faites des sauvegardes régulières et utilisez toujours une connexion sécurisée (HTTPS).</p>
+
+                <h2>En résumé</h2>
+                <p>Un site professionnel se construit étape par étape : des objectifs clairs, une structure simple, un design soigné, des contenus utiles et une mise en ligne rigoureuse. Si vous souhaitez être accompagné, nous serons ravis d'étudier votre projet.</p>
+            </div>
+
+            <!-- Auteur -->
+            <div class="article-auteur">
+                <img src="../images/logo.png" alt="" width="56" height="56">
+                <div>
+                    <p><strong>MRX Créative</strong></p>
+                    <p>Des solutions informatiques simples, modernes et efficaces pour faire avancer vos projets. <a href="a-propos.html">En savoir plus sur nous</a></p>
+                </div>
+            </div>
+
+            <!-- Appel à l'action -->
+            <div class="article-cta">
+                <h2>Besoin d'un site web professionnel&nbsp;?</h2>
+                <p>Nous concevons des sites web sur mesure, optimisés pour les moteurs de recherche. Parlons de votre projet.</p>
+                <div class="actions">
+                    <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20voudrais%20obtenir%20un%20devis%20personnalis%C3%A9%20pour%20le%20service%20%3A%20Cr%C3%A9ation%20de%20sites%20web%20professionnels." class="bouton" target="_blank" rel="noopener noreferrer" aria-label="Demander un devis personnalisé pour Création de sites web professionnels (WhatsApp, s'ouvre dans un nouvel onglet)">Demander un devis personnalisé</a>
+                    <a href="services.html" class="bouton-contour">Voir nos services</a>
+                </div>
+            </div>
+
+            <!-- Navigation entre les articles -->
+            <nav class="article-nav" aria-label="Navigation entre les articles">
+                <a href="blog.html">
+                    <span class="article-nav-label">&larr; Retour</span>
+                    <span>Tous les articles du blog</span>
+                </a>
+                <a href="article-tendances-developpement-web.html" class="suivant">
+                    <span class="article-nav-label">Article suivant &rarr;</span>
+                    <span>Les dernières tendances en développement web</span>
+                </a>
+            </nav>
+
+        </article>
+    </main>
+
+    <footer class="pied">
+        <nav class="pied-nav" aria-label="Liens complémentaires">
+            <ul class="pied-liens">
+                <li>
+                    <a href="blog.html" aria-current="true">Blog</a>
+                    <p>Actualités et astuces</p>
+                </li>
+                <li>
+                    <a href="temoignages.html">Témoignages</a>
+                    <p>Ce que nos clients disent de nous</p>
+                </li>
+                <li>
+                    <a href="faq.html">FAQ</a>
+                    <p>Questions fréquentes</p>
+                </li>
+            </ul>
+        </nav>
+
+        <nav class="pied-reseaux" aria-label="Réseaux sociaux">
+            <p class="pied-reseaux-titre">Suivez-nous</p>
+            <ul class="reseaux">
+                <li>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (s'ouvre dans un nouvel onglet)">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (s'ouvre dans un nouvel onglet)">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (s'ouvre dans un nouvel onglet)">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube (s'ouvre dans un nouvel onglet)">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://wa.me/243979385552" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (s'ouvre dans un nouvel onglet)">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="pied-copyright">
+            <p>&copy; 2026 MRX Créative. Tous droits réservés.</p>
+            <ul class="pied-legal">
+                <li><a href="mentions-legales.html">Mentions légales</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <div class="boutons-flottants">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer en mode sombre">
+            <svg class="icone-lune" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icone-soleil" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+
+        <a href="https://wa.me/243979385552?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site%20MRX%20Cr%C3%A9ative."
+           class="whatsapp-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Nous écrire sur WhatsApp">
+            <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+            </svg>
+        </a>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
